@@ -11,15 +11,15 @@ export function AIAssistantPlaceholder() {
     >
       <svg viewBox="0 0 12 12" className="w-full h-full" aria-hidden="true">
         {/* Pixel-art robot face */}
-        <rect x="2" y="2" width="8" height="8" fill="#FF6B35" />
-        <rect x="3" y="3" width="2" height="2" fill="#1A1A1A" />
-        <rect x="7" y="3" width="2" height="2" fill="#1A1A1A" />
-        <rect x="4" y="6" width="4" height="1" fill="#1A1A1A" />
-        <rect x="2" y="8" width="2" height="2" fill="#FF6B35" />
-        <rect x="8" y="8" width="2" height="2" fill="#FF6B35" />
+        <rect x="2" y="2" width="8" height="8" fill="#F29422" />
+        <rect x="3" y="3" width="2" height="2" fill="#260404" />
+        <rect x="7" y="3" width="2" height="2" fill="#260404" />
+        <rect x="4" y="6" width="4" height="1" fill="#260404" />
+        <rect x="2" y="8" width="2" height="2" fill="#F29422" />
+        <rect x="8" y="8" width="2" height="2" fill="#F29422" />
         {/* Antenna */}
-        <rect x="5" y="0" width="2" height="2" fill="#FF6B35" />
-        <rect x="5" y="0" width="2" height="1" fill="#2D2D2D" />
+        <rect x="5" y="0" width="2" height="2" fill="#F29422" />
+        <rect x="5" y="0" width="2" height="1" fill="#260404" />
       </svg>
     </div>
   );
@@ -38,8 +38,8 @@ export function AIAssistantPlaceholder() {
       >
         {pixelAvatar}
         <div className="text-left">
-          <div className="text-sm font-mono-pixel text-[#FF6B35]">AI 随从</div>
-          <div className="text-xs text-[#999]">即将上线</div>
+          <div className="text-sm font-mono-pixel text-[var(--brand-primary)]">AI 随从</div>
+          <div className="text-xs text-[var(--text-secondary)]">即将上线</div>
         </div>
       </button>
     </div>

@@ -39,7 +39,7 @@ export function InfiniteScroll({
       >
         {error && (
           errorComponent || (
-            <div className="text-[#FF6B35]" role="alert">
+            <div className="text-[var(--brand-primary)]" role="alert">
               {error}
             </div>
           )
@@ -47,7 +47,7 @@ export function InfiniteScroll({
 
         {isLoading && (
           loadingComponent || (
-            <div className="flex items-center justify-center gap-2 text-[#999]" aria-label="加载中">
+            <div className="flex items-center justify-center gap-2 text-[var(--fg-tertiary)]" aria-label="加载中">
               <div className="loading-spinner" />
               <span>加载中...</span>
             </div>
@@ -55,7 +55,7 @@ export function InfiniteScroll({
         )}
 
         {!hasMore && !isLoading && !error && endMessage && (
-          <div className="text-[#666]" aria-label="已加载全部内容">
+          <div className="text-[var(--text-secondary)]" aria-label="已加载全部内容">
             {endMessage}
           </div>
         )}

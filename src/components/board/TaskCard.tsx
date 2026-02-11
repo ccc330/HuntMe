@@ -42,13 +42,13 @@ export const TaskCard = memo<TaskCardProps>(function TaskCard({ demand }) {
         <span
           className="px-2 py-1 text-xs font-mono-pixel rounded"
           style={{
-            backgroundColor: `${categoryConfig.color}20`,
-            color: categoryConfig.color
+            backgroundColor: `var(--brand-primary)`,
+            color: 'var(--fg-primary)'
           }}
         >
           {categoryConfig.label}
         </span>
-        <div className="flex items-center gap-3 text-xs text-[#999]">
+        <div className="flex items-center gap-3 text-xs text-[var(--text-secondary)]">
           <span className="flex items-center gap-1" aria-label={`浏览${demand.viewCount}次`}>
             <span aria-hidden="true">👁</span>
             {demand.viewCount}
@@ -61,17 +61,17 @@ export const TaskCard = memo<TaskCardProps>(function TaskCard({ demand }) {
       </div>
 
       {/* Title */}
-      <h3 className="text-lg font-mono-pixel text-[#FF6B35] mb-2 line-clamp-1">
+      <h3 className="text-lg font-mono-pixel text-[var(--brand-primary)] mb-2 line-clamp-1">
         {demand.title}
       </h3>
 
       {/* Description */}
-      <p className="text-sm text-[#666] mb-4 line-clamp-2">
+      <p className="text-sm text-[var(--fg-secondary)] mb-4 line-clamp-2">
         {demand.description}
       </p>
 
       {/* Footer info */}
-      <div className="flex items-center justify-between text-xs text-[#999]">
+      <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
         <span>{formatBudget(demand.budget)}</span>
         <span>{formatDate(demand.deadline)}</span>
       </div>

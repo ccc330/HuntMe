@@ -45,16 +45,16 @@ export function TaskBoard() {
   });
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF]">
+    <div className="min-h-screen bg-[var(--bg-primary)]">
       {/* Header */}
-      <header className="border-b border-[#E0E0E0] bg-[#F5F5F5] sticky top-0 z-40">
+      <header className="border-b border-[var(--border)] bg-[var(--bg-secondary)] sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-mono-pixel text-[#FF6B35]">
+              <h1 className="text-2xl font-mono-pixel text-[var(--brand-primary)]">
                 HUNTME
               </h1>
-              <p className="text-sm text-[#999]">任务看板</p>
+              <p className="text-sm text-[var(--fg-tertiary)]">任务看板</p>
             </div>
             {/* Login button */}
             <LoginButton />
@@ -68,7 +68,7 @@ export function TaskBoard() {
         <CategoryFilter current={category} onChange={setCategory} />
 
         {/* Task stats */}
-        <div className="mb-6 flex items-center gap-4 text-sm text-[#999]" role="status" aria-live="polite">
+        <div className="mb-6 flex items-center gap-4 text-sm text-[var(--text-secondary)]" role="status" aria-live="polite">
           <span>共 {items.length} 个任务</span>
           {category !== 'all' && (
             <span>· {CATEGORY_CONFIG[category].label} 分类</span>
@@ -78,7 +78,7 @@ export function TaskBoard() {
         {/* Task list */}
         {items.length === 0 && !isLoading ? (
           <div className="text-center py-16" role="status">
-            <p className="text-[#999]">暂无任务</p>
+            <p className="text-[var(--text-secondary)]">暂无任务</p>
           </div>
         ) : (
           <InfiniteScroll

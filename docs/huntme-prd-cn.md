@@ -10,12 +10,15 @@
 
 ### 配色方案
 ```css
---background: #e5e5e5     /* 深黑色 - 主背景 */
---foreground: #1A1A1A      /* 浅灰色 - 主文本 */
---mistral-orange: #FF6B35  /* 高饱和度橙色 - 强调色 */
---mistral-gray: #e2dfd3    /* 深灰色 - 次级背景 */
---border: #5b5b5b          /* 中灰色 - 边框 */
---text-secondary: #636363  /* 中灰色 - 次级文本 */
+--brand-primary: #F29422     /* 橙红色 - 主品牌色（标题、按钮、激活边框）*/
+--brand-secondary: #F26B1D   /* 深橙色 - 次要强调色（悬停状态）*/
+--brand-tertiary: #F2561D    /* 橙红色 - 第三级强调色（焦点状态）*/
+--brand-error: #F22F1D        /* 红橙色 - 错误状态 */
+--text-primary: #260404         /* 深紫黑 - 主文字色 */
+--bg-secondary: #d9d6d0        /* 浅灰紫 - 次要背景色 */
+--text-secondary: #8a8080       /* 中灰 - 辅助文字色（统计信息、状态提示）*/
+--border: #5a5050               /* 深灰 - 边框色 */
+--bg-primary: #FFFFFF            /* 白色 - 主内容背景（保持高可读性）*/
 ```
 
 ### 排版规范

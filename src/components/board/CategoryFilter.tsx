@@ -24,9 +24,9 @@ export function CategoryFilter({ current, onChange }: CategoryFilterProps) {
             onClick={() => onChange(category)}
             className="category-btn px-4 py-2 text-sm font-mono-pixel border transition-standard"
             style={{
-              borderColor: isActive ? config.color : '#E0E0E0',
-              backgroundColor: isActive ? `${config.color}15` : 'transparent',
-              color: isActive ? config.color : '#1A1A1A',
+              borderColor: isActive ? config.color : 'var(--border)',
+              backgroundColor: isActive ? 'var(--brand-primary)' : 'transparent',
+              color: isActive ? 'var(--brand-primary)' : 'var(--fg-primary)',
             }}
             role="tab"
             aria-selected={isActive}

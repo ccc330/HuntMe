@@ -42,12 +42,12 @@ export const CATEGORY_CONFIG: Record<TaskCategory, {
   label: string;
   color: string
 }> = {
-  all: { label: '全部', color: '#FF6B35' },          /* Mistral orange */
-  design: { label: '设计', color: '#E91E63' },       /* Pink */
-  development: { label: '开发', color: '#2196F3' },  /* Blue */
-  marketing: { label: '营销', color: '#4CAF50' },    /* Green */
-  writing: { label: '写作', color: '#FF9800' },      /* Amber */
-  other: { label: '其他', color: '#9E9E9E' },       /* Gray */
+  all:        { label: '全部', color: '#F29422' },  // 最亮橙红
+  design:     { label: '设计', color: '#F26B1D' },  // 深橙色
+  development: { label: '开发', color: '#F2561D' },  // 橙红色
+  marketing:  { label: '营销', color: '#F22F1D' },  // 红橙色
+  writing:    { label: '写作', color: '#F29422' },  // 同主色
+  other:      { label: '其他', color: '#8a8080' },  // 中性灰
 };
 
 export interface Demand {
