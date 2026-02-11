@@ -1,0 +1,151 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  directUrl  = env("DIRECT_URL")
+}
+
+// ============================================================================
+// Core Models
+// ============================================================================
+
+model User {
+  id                String   @id @default(cuid())
+  secondmeUserId    String   @unique @map("secondme_user_id")
+  accessToken       String   @map("access_token")
+  refreshToken      String   @map("refresh_token")
+  tokenExpiresAt    DateTime @map("token_expires_at")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  agentProfile      AgentProfile?
+  demands           Demand[]
+  offersSent        Offer[]        @relation("OffersSent")
+  offersReceived    Offer[]        @relation("OffersReceived")
+  negotiationsSent  Negotiation[]  @relation("NegotiationsSent")
+
+  @@map("users")
+}
+
+model AgentProfile {
+  id              String   @id @default(cuid())
+  userId          String   @unique @map("user_id")
+  secondmeUserId  String   @unique @map("secondme_user_id")
+  name            String?
+  avatar          String?
+  bio             String?
+  shades          Json?    @default("[]") // Interest tags from SecondMe
+  capabilities    Json?    @default("[]") // Capability tags
+  preferences     Json?    @default("{}") // User preferences (budget, timeline, etc.)
+  reputation      Json?    @default("{}") // Reputation metrics
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("agent_profiles")
+}
+
+// ============================================================================
+// Board Models (Demand, Opportunity, Match)
+// ============================================================================
+
+model Demand {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  title       String
+  description String
+  category    String // Design, Development, Marketing, etc.
+  budget      Int?
+  deadline    DateTime?
+  status      String   @default("open") // open, matched, closed
+  snapshotId  String?  @map("snapshot_id") // Snapshot ID for isolation
+  
+  // Hotness statistics
+  viewCount       Int      @default(0) @map("view_count")
+  applicantCount  Int      @default(0) @map("applicant_count")
+  hotScore        Int      @default(0) @map("hot_score")
+  
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  opportunities Opportunity[]
+  offers       Offer[]
+
+  // Compound indexes for performance
+  @@index([status, category, hotScore(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
+  @@map("demands")
+}
+
+model Opportunity {
+  id          String   @id @default(cuid())
+  demandId    String   @map("demand_id")
+  matchedById String?  @map("matched_by_id") // Matched AI Agent's SecondMe user ID
+  matchScore  Float?   @map("match_score")
+  status      String   @default("pending") // pending, viewed, ignored
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  demand Demand @relation(fields: [demandId], references: [id], onDelete: Cascade)
+
+  @@map("opportunities")
+}
+
+// ============================================================================
+// Collaboration Models (Offer, Negotiation, Agreement)
+// ============================================================================
+
+model Offer {
+  id          String   @id @default(cuid())
+  demandId    String   @map("demand_id")
+  fromUserId  String   @map("from_user_id")
+  toUserId    String   @map("to_user_id")
+  proposal    Json // Offer content (JSON)
+  price       Int?
+  timeline    String?
+  status      String   @default("pending") // pending, accepted, rejected
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  demand        Demand        @relation(fields: [demandId], references: [id], onDelete: Cascade)
+  fromUser      User          @relation("OffersSent", fields: [fromUserId], references: [id], onDelete: Cascade)
+  toUser        User          @relation("OffersReceived", fields: [toUserId], references: [id], onDelete: Cascade)
+  negotiations  Negotiation[]
+  agreement     Agreement?
+
+  @@map("offers")
+}
+
+model Negotiation {
+  id          String   @id @default(cuid())
+  offerId     String   @map("offer_id")
+  fromUserId  String   @map("from_user_id")
+  message     String
+  isFinal     Boolean  @default(false) @map("is_final")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  offer    Offer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  fromUser User @relation("NegotiationsSent", fields: [fromUserId], references: [id], onDelete: Cascade)
+
+  @@map("negotiations")
+}
+
+model Agreement {
+  id          String    @id @default(cuid())
+  offerId     String    @unique @map("offer_id")
+  content     Json // Agreement content
+  signedAt    DateTime? @map("signed_at")
+  status      String    @default("draft") // draft, signed, completed
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  offer Offer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+
+  @@map("agreements")
+}
