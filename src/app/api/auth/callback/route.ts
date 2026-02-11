@@ -39,17 +39,20 @@ export async function GET(request: NextRequest) {
 
     const userData = await userResponse.json();
     const secondmeUserId = userData.data.userId;
+    const nickname = userData.data.nickname || secondmeUserId; // Fallback to userId if no nickname
 
     // Upsert user in database
     const user = await prisma.user.upsert({
       where: { secondmeUserId },
       create: {
         secondmeUserId,
+        nickname,
         accessToken,
         refreshToken,
         tokenExpiresAt: getTokenExpiresAt(expiresIn),
       },
       update: {
+        nickname,
         accessToken,
         refreshToken,
         tokenExpiresAt: getTokenExpiresAt(expiresIn),
@@ -67,7 +70,7 @@ export async function GET(request: NextRequest) {
     // Clear oauth_state cookie
     cookiesStore.delete('oauth_state');
 
-    return NextResponse.redirect(new URL('/dashboard', request.url));
+    return NextResponse.redirect(new URL('/', request.url));
   } catch (error) {
     console.error('OAuth callback error:', error);
     return NextResponse.redirect(

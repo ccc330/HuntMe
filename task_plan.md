@@ -25,15 +25,15 @@
 - [x] 1.11 创建数据库 seed 脚本并填充假数据（36条任务，每个分类7-8条）
 - [x] 1.12 启动开发服务器并验证功能（API 测试通过）
 
-### 阶段二：AI 助手悬浮窗（第二周）
+### 阶段二：AI 助手悬浮窗（第二周）✅ 已完成
 
-- [ ] 2.1 创建像素风头像组件 `AgentAvatar.tsx`
-- [ ] 2.2 实现聊天悬浮窗组件 `AgentChatWindow.tsx`
-- [ ] 2.3 添加快捷操作按钮组件 `QuickActions.tsx`
-- [ ] 2.4 集成 Zustand 状态管理聊天状态
-- [ ] 2.5 实现基础推荐算法 `src/lib/ai-recommendation.ts`
-- [ ] 2.6 创建 AI 推荐 API `/api/agent/recommendations/route.ts`
-- [ ] 2.7 测试 AI 助手基础功能
+- [x] 2.1 创建像素风头像组件 `AgentAvatar.tsx`
+- [x] 2.2 实现聊天悬浮窗组件 `AgentChatWindow.tsx`
+- [x] 2.3 添加快捷操作按钮组件 `QuickActions.tsx`
+- [x] 2.4 集成 Zustand 状态管理聊天状态
+- [x] 2.5 实现基础推荐算法 `src/lib/ai-recommendation.ts`
+- [x] 2.6 创建 AI 推荐 API `/api/agent/recommendations/route.ts`
+- [x] 2.7 测试 AI 助手基础功能
 
 ### 阶段三：智能匹配系统（第三周）
 
@@ -156,9 +156,9 @@
 
 ## Status
 
-**Currently in Phase 1.12** ✅ 已完成
+**Currently in Phase 2.7** ✅ 已完成
 
-已完成：
+阶段一完成：
 1. ✅ 修改 `prisma/schema.prisma` 添加热度字段
    - Demand 添加 viewCount, applicantCount, hotScore
    - 添加复合索引优化查询
@@ -173,10 +173,23 @@
 10. ✅ 数据库已填充 36 条假数据（每个分类 7-8 条）
 11. ✅ API 测试通过，返回正确的任务数据
 
-**完成度**: 100% (阶段一完成)
+阶段二完成：
+1. ✅ 创建像素风头像组件 `AgentAvatar.tsx`
+2. ✅ 创建 Zustand 状态管理 `agentStore.ts`
+3. ✅ 创建快捷操作组件 `QuickActions.tsx`
+4. ✅ 创建聊天窗口组件 `AgentChatWindow.tsx`
+5. ✅ 创建触发按钮组件 `AIAssistantButton.tsx`
+6. ✅ 创建容器组件 `AIAssistantContainer.tsx`
+7. ✅ 实现基础推荐算法 `src/lib/ai-recommendation.ts`
+8. ✅ 创建推荐 API 端点 `/api/agent/recommendations/route.ts`
+9. ✅ 集成到 TaskBoard（替换 AIAssistantPlaceholder）
+10. ✅ 修复类型问题（Demand 和 AgentProfile 的 null 类型）
+11. ✅ 构建成功
+
+**完成度**: 阶段一 100%，阶段二 100%
 **预计完成时间**: 5周
 **当前阻塞**: 无
-**下一步**: 继续阶段二（AI 助手悬浮窗交互）
+**下一步**: 继续阶段三（智能匹配系统）
 
 ---
 

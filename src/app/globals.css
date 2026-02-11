@@ -24,27 +24,16 @@
   --fg-tertiary: #8a8080;     /* NEW: 40% opacity */
 
   /* Border colors */
-  --border: #c9c5be;          /* NEW: derived from #d9d6d0 */
-  --border-active: #F29422;    /* NEW: 品牌色激活边框 */
-  --border-error: #F22F1D;      /* NEW: 错误状态边框 */
+  --border: #5a5050;          /* Deep gray border (PRD compliant) */
+  --border-active: #F29422;   /* Brand color active border */
+  --border-error: #F22F1D;    /* Error state border */
 
   /* Dark Theme (Dashboard) */
-  --bg-dark: #260404;         /* NEW: 深紫黑色背景 */
-  --fg-dark-primary: #d9d6d0;  /* NEW: 浅灰紫色文字（AA对比度）*/
-  --fg-dark-secondary: #F29422; /* NEW: 橙红色文字（仅大标题）*/
-  --border-dark: #5a5050;     /* NEW: 深色边框 */
-
-  /* Legacy - DEPRECATED: 渐移除 */
-  --mistral-orange: #FF6B35;   /* @deprecated use --brand-primary */
-
-  /* Text colors */
-  --fg-primary: #1A1A1A;      /* Dark black text */
-  --fg-secondary: #666666;    /* Medium gray text */
-  --fg-tertiary: #999999;     /* Light gray text */
-
-  /* Border colors */
-  --border: #E0E0E0;          /* Light gray border */
-  --border-active: #FF6B35;   /* Orange border */
+  --bg-dark: #260404;         /* Deep purple-black background */
+  --bg-dark-card: #2D2D2D;    /* Dark card background */
+  --fg-dark-primary: #d9d6d0; /* Light gray-purple text (AA contrast) */
+  --fg-dark-secondary: #F29422; /* Orange-red text (titles only) */
+  --border-dark: #5a5050;     /* Dark border */
 }
 
 /* ============================================================================

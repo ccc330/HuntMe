@@ -5,6 +5,7 @@
 export interface User {
   id: string;
   secondmeUserId: string;
+  nickname?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -13,13 +14,13 @@ export interface AgentProfile {
   id: string;
   userId: string;
   secondmeUserId: string;
-  name?: string;
-  avatar?: string;
-  bio?: string;
-  shades?: any[];
-  capabilities?: any[];
-  preferences?: Record<string, any>;
-  reputation?: Record<string, any>;
+  name: string | null;
+  avatar: string | null;
+  bio: string | null;
+  shades: any[] | null;
+  capabilities: any[] | null;
+  preferences: Record<string, any> | null;
+  reputation: Record<string, any> | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -56,10 +57,10 @@ export interface Demand {
   title: string;
   description: string;
   category: string;
-  budget?: number;
-  deadline?: Date;
-  status: 'open' | 'matched' | 'closed';
-  snapshotId?: string;
+  budget: number | null;
+  deadline: Date | null;
+  status: string;
+  snapshotId: string | null;
   // Hotness statistics
   viewCount: number;
   applicantCount: number;
@@ -162,3 +163,30 @@ export interface AppState {
   isAuthenticated: boolean;
   isLoading: boolean;
 }
+
+// ============================================================================
+// Task Statistics Types (from PRD - huntme-prd-cn.md)
+// ============================================================================
+
+export interface TaskStatistics {
+  views: number;
+  applications: number;
+  matchScore?: number;
+}
+
+export interface TaskWithStats extends Demand {
+  statistics?: TaskStatistics;
+  categoryColor?: string;
+}
+
+export interface InfiniteScrollState<T> {
+  items: T[];
+  hasMore: boolean;
+  isLoading: boolean;
+  error: string | null;
+  page: number;
+}
+
+// Type alias for backward compatibility and future migration
+export type BountyListResponse = TaskListResponse;
+export type BountyCategory = TaskCategory;

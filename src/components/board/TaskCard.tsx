@@ -18,7 +18,7 @@ export const TaskCard = memo<TaskCardProps>(function TaskCard({ demand }) {
       : `¥${budget}`;
   };
 
-  const formatDate = (date?: Date) => {
+  const formatDate = (date: Date | null) => {
     if (!date) return '无截止日期';
     const d = new Date(date);
     const now = new Date();
@@ -35,7 +35,7 @@ export const TaskCard = memo<TaskCardProps>(function TaskCard({ demand }) {
     <article
       className="card-retro p-6 hover-lift cursor-pointer"
       role="article"
-      aria-label={`任务：${demand.title}`}
+      aria-label={`悬赏：${demand.title}`}
     >
       {/* Category tag and stats */}
       <div className="flex items-center justify-between mb-3">
@@ -72,7 +72,7 @@ export const TaskCard = memo<TaskCardProps>(function TaskCard({ demand }) {
 
       {/* Footer info */}
       <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-        <span>{formatBudget(demand.budget)}</span>
+        <span>{formatBudget(demand.budget ?? undefined)}</span>
         <span>{formatDate(demand.deadline)}</span>
       </div>
     </article>

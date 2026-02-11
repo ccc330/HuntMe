@@ -5,11 +5,13 @@ import { TaskCategory, TaskListResponse, CATEGORY_CONFIG } from '@/types';
 import { CategoryFilter } from './CategoryFilter';
 import { TaskCard } from './TaskCard';
 import { InfiniteScroll } from './InfiniteScroll';
-import { AIAssistantPlaceholder } from './AIAssistantPlaceholder';
+import { AIAssistantContainer } from '@/components/agent/AIAssistantContainer';
 import { useInfiniteScroll } from '@/hooks/useInfiniteScroll';
-import LoginButton from '@/components/auth/LoginButton';
+import { useAuth } from '@/hooks/useAuth';
+import { Header } from '@/components/common/Header';
 
 export function TaskBoard() {
+  const { user, logout } = useAuth();
   const [category, setCategory] = useState<TaskCategory>('all');
   const [initialData, setInitialData] = useState<TaskListResponse>({
     items: [],
@@ -46,21 +48,12 @@ export function TaskBoard() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-primary)]">
-      {/* Header */}
-      <header className="border-b border-[var(--border)] bg-[var(--bg-secondary)] sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-mono-pixel text-[var(--brand-primary)]">
-                HUNTME
-              </h1>
-              <p className="text-sm text-[var(--fg-tertiary)]">任务看板</p>
-            </div>
-            {/* Login button */}
-            <LoginButton />
-          </div>
-        </div>
-      </header>
+      <Header
+        user={user ? {
+          nickname: user.nickname,
+          onLogout: logout
+        } : null}
+      />
 
       {/* Main content */}
       <main className="max-w-7xl mx-auto px-6 py-8">
@@ -69,7 +62,7 @@ export function TaskBoard() {
 
         {/* Task stats */}
         <div className="mb-6 flex items-center gap-4 text-sm text-[var(--text-secondary)]" role="status" aria-live="polite">
-          <span>共 {items.length} 个任务</span>
+          <span>共 {items.length} 个悬赏</span>
           {category !== 'all' && (
             <span>· {CATEGORY_CONFIG[category].label} 分类</span>
           )}
@@ -78,7 +71,7 @@ export function TaskBoard() {
         {/* Task list */}
         {items.length === 0 && !isLoading ? (
           <div className="text-center py-16" role="status">
-            <p className="text-[var(--text-secondary)]">暂无任务</p>
+            <p className="text-[var(--text-secondary)]">暂无悬赏</p>
           </div>
         ) : (
           <InfiniteScroll
@@ -86,7 +79,7 @@ export function TaskBoard() {
             isLoading={isLoading}
             error={error}
             observerTarget={observerTarget}
-            endMessage={items.length > 0 ? '没有更多任务了' : undefined}
+            endMessage={items.length > 0 ? '没有更多悬赏了' : undefined}
             loadingComponent={
               <div className="flex items-center justify-center gap-2">
                 <div className="loading-spinner" />
@@ -101,8 +94,8 @@ export function TaskBoard() {
         )}
       </main>
 
-      {/* AI assistant placeholder */}
-      <AIAssistantPlaceholder />
+      {/* AI assistant */}
+      <AIAssistantContainer />
     </div>
   );
 }

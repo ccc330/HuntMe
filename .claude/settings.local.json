@@ -11,7 +11,9 @@
       "mcp__plugin_serena_serena__replace_content",
       "mcp__plugin_serena_serena__create_text_file",
       "mcp__plugin_serena_serena__execute_shell_command",
-      "Bash(taskkill:*)"
+      "Bash(taskkill:*)",
+      "mcp__sequentialthinking__sequentialthinking",
+      "Bash(timeout:*)"
     ]
   }
 }

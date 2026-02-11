@@ -18,6 +18,7 @@ datasource db {
 model User {
   id                String   @id @default(cuid())
   secondmeUserId    String   @unique @map("secondme_user_id")
+  nickname          String?  // SecondMe user nickname
   accessToken       String   @map("access_token")
   refreshToken      String   @map("refresh_token")
   tokenExpiresAt    DateTime @map("token_expires_at")

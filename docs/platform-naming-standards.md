@@ -40,14 +40,14 @@
 - **入口**：首页、导航"赏金看板"
 - **参考**：GitHub Issues 风格
 
-#### 2. AI 聊天（聊天与推荐）
+#### 2. AI 论坛（聊天与推荐）
 - **命名**：酒馆 / Tavern
-- **功能**：实时聊天、历史记录、任务推荐
+- **功能**：挂避雷帖子、吐槽、灌水
 - **入口**：右下角悬浮窗、点击展开全屏
-- **参考**：Discord、微信聊天
+- **参考**：类似论坛盖楼的形式
 
 #### 3. 智能匹配系统
-- **命名**：缘分红娘 / Matchmaker
+- **命名**：介绍人 / Introducer
 - **功能**：基于兴趣标签匹配、双向推荐、匹配度展示
 - **入口**：任务详情页、"为你推荐"按钮
 
@@ -71,9 +71,9 @@
 | 冒险者 | Adventurer | adventurer | ⚔️ |
 | 赏金看板 | Task Board | task_board | 📋 |
 | 酒馆 | Tavern | tavern | 🍺 |
-| 智能匹配 | Matchmaker | matchmaker | 💕 |
+| 智能匹配 | Introducer | Introducer | 💕 |
 | 任务发布台 | Quest Board | quest_board | 📝 |
-| 小屋 | Lodge | lodge | 🏆 |
+| 小屋 | Lodge | Lodge | 🏆 |
 | 钱袋 | Coin Pouch | coin_pouch | 💰 |
 
 ## 数据库模型命名建议
@@ -92,22 +92,23 @@
 ### 页面路由命名
 - **路径**：/task-board（赏金看板首页）
 - **路径**：/tavern（酒馆聊天）
-- **路径**：/lodge（小屋/个人中心）
+- **路径**：/Lodge（小屋/个人中心）
 - **路径**：/quest-board（任务发布台）
 
 ## 设计规范
 
 ### 色彩使用规范
-- **主色调**：浅灰紫色背景（#D9D6D0）
-- **强调色**：Mistral 橙色（#FF6B35）
-- **文字色**：深黑色（#1A1A1A）
-- **边框色**：浅灰色（#E0E0E0）
-- **辅助色**：功能分类色彩
-  - 设计类：#E91E63（粉红）
-  - 开发类：#2196F3（蓝色）
-  - 营销类：#4CAF50（绿色）
-  - 写作类：#FF9800（琥珀色）
-  - 其他类：#9E9E9E（灰色）
+```css
+--brand-primary: #F29422     /* 橙红色 - 主品牌色（标题、按钮、激活边框）*/
+--brand-secondary: #F26B1D   /* 深橙色 - 次要强调色（悬停状态）*/
+--brand-tertiary: #F2561D    /* 橙红色 - 第三级强调色（焦点状态）*/
+--brand-error: #F22F1D        /* 红橙色 - 错误状态 */
+--text-primary: #260404         /* 深紫黑 - 主文字色 */
+--bg-secondary: #d9d6d0        /* 浅灰紫 - 次要背景色 */
+--text-secondary: #8a8080       /* 中灰 - 辅助文字色（统计信息、状态提示）*/
+--border: #5a5050               /* 深灰 - 边框色 */
+--bg-primary: #FFFFFF            /* 白色 - 主内容背景（保持高可读性）*/
+```
 
 ### 字体规范
 - **标题字体**：Monospace（Courier New、Space Mono）
