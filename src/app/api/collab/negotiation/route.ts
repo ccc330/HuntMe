@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ offerId: string }> }
+  { params }: { params: Promise<{ offerId?: string }> }
 ) {
   const sessionId = (await cookies()).get('session_id')?.value;
 
@@ -39,7 +39,10 @@ export async function GET(
   }
 
   try {
-    const { offerId } = await params;
+    const { offerId } = await params || {};
+    if (!offerId) {
+      return NextResponse.json({ code: -1, error: 'offerId is required' }, { status: 400 });
+    }
 
     const negotiations = await prisma.negotiation.findMany({
       where: { offerId },
